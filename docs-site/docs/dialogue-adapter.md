@@ -77,7 +77,7 @@ SQL 기준은 [PostgreSQL 테이블 제약](https://www.postgresql.org/docs/curr
 
 검사 항목은 초기 마이그레이션·인덱스, 동일 해시 동시 삽입의 한 건 승인, 잘못된 수명 DB 제약, 연결 풀 재생성 후 세션 유지, 만료 세션 인증 거절, 로그아웃 후 새 풀에서 쿠키 인증 거절입니다. 이는 프로세스 풀 재생성 검증이며 DB 서버 자체 재시작·장애 복구 검증을 대신하지 않습니다. 테스트는 자신이 생성한 행만 정리합니다.
 
-`.github/workflows/postgres-session.yml`은 main 푸시·PR·수동 실행 시 PostgreSQL 17 일회용 서비스와 Node 22에서 npm ci, 단위 테스트, 실DB 테스트를 실행합니다. 컨테이너 전용 계정만 사용하며 운영 DB 비밀값은 필요하지 않습니다. 워크플로 추가 자체를 실행 성공으로 간주하지 않고 GitHub Actions 결과를 확인해야 합니다. 로컬 환경에는 DB가 없어 단위 테스트와 설정 누락 시 실패만 확인했습니다.
+`.github/workflows/postgres-session.yml`은 main 푸시·PR·수동 실행 시 PostgreSQL 17 일회용 서비스와 Node 22에서 npm ci, 단위 테스트, 실DB 테스트를 실행합니다. 컨테이너 전용 계정만 사용하며 운영 DB 비밀값은 필요하지 않습니다. 워크플로 추가 자체를 실행 성공으로 간주하지 않고 GitHub Actions 결과를 확인해야 합니다. 로컬 환경에는 DB가 없어 단위 테스트와 설정 누락 시 실패를 확인했습니다. 이후 [CI 첫 실행](https://github.com/Gyuung/mafia-chat-game/actions/runs/46440013144)에서 npm ci·단위 129개·실DB 하위 검사 6개(상위 포함 TAP 7개)가 모두 통과했습니다. 검증 대상은 `0e42167`이며 운영 DB 검증은 별도입니다.
 
 CI 구성 기준은 [GitHub PostgreSQL 서비스 컨테이너](https://docs.github.com/en/actions/tutorials/use-containerized-services/create-postgresql-service-containers)를 참고했습니다.
 

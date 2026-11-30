@@ -9,7 +9,7 @@
 - 로컬 전용 새 DB를 요구하는 통합 테스트 추가. 실제 초기 마이그레이션·인덱스, 동일 해시 동시 삽입 한 건 승인, DB 수명 제약, 풀 재생성 후 조회, 만료 인증 거절, 로그아웃 후 새 풀 인증 거절을 검사.
 - 운영 SESSION_DATABASE_URL을 읽지 않고 SESSION_TEST_DATABASE_URL의 로컬 호스트·고정 테스트 DB 이름·sslmode=disable만 허용. 기존 테이블이 있으면 중단하며 임의 테이블/기존 데이터 삭제 없음.
 - GitHub Actions PostgreSQL 17 일회용 서비스·Node 22·npm ci·단위/실DB 테스트 작업 추가. 저장소 읽기 권한만 사용하고 운영 비밀값을 사용하지 않음.
-- 단위 테스트 129개 통과. DB 변수 누락 시 접속 전 실패 확인. 로컬 PostgreSQL 미설치로 실DB 테스트는 로컬 실행하지 않았으며 원격 CI 결과는 별도 확인 필요.
+- 단위 테스트 129개 통과. DB 변수 누락 시 접속 전 실패 확인. 로컬 PostgreSQL 미설치로 실DB 테스트는 로컬 실행하지 않았으며 원격 CI https://github.com/Gyuung/mafia-chat-game/actions/runs/46440013144 에서 npm ci·단위 129개·실DB 상위 1개/하위 6개(TAP 7개) 모두 통과 확인. 검증 커밋 `0e42167`.
 - 검증: `npm run verify`·`npm run docs:build`·생성 문서 본문/사이드바·diff 공백 검사 통과. React 화면 미변경으로 React Doctor 미실행.
 
 ## 2026-11-28
