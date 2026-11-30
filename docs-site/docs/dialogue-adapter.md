@@ -69,6 +69,18 @@ SQL 기준은 [PostgreSQL 테이블 제약](https://www.postgresql.org/docs/curr
 
 드라이버 계약은 [node-postgres Pool](https://node-postgres.com/apis/pool), [TLS 설정](https://node-postgres.com/features/ssl)을 참고했습니다.
 
+## 실제 DB 통합 검증 실행
+
+`npm run test:unit`은 DB 없이 기존 129개 테스트를 실행합니다. `npm run test:postgres`는 별도 `SESSION_TEST_DATABASE_URL`을 요구하며, 값이 없으면 건너뛰지 않고 실패합니다. 운영 `SESSION_DATABASE_URL`이나 .env.local을 자동 읽지 않습니다.
+
+통합 테스트는 localhost·127.0.0.1·::1의 `mafia_sessions_test` DB와 sslmode=disable만 허용합니다. 새 빈 DB를 준비하고 셸 환경에 테스트 접속값을 설정한 뒤 실행하세요. 기존 세션 테이블이 있으면 중단하므로 재실행에는 새 전용 DB가 필요합니다. 테이블을 강제로 삭제하는 동작은 없습니다.
+
+검사 항목은 초기 마이그레이션·인덱스, 동일 해시 동시 삽입의 한 건 승인, 잘못된 수명 DB 제약, 연결 풀 재생성 후 세션 유지, 만료 세션 인증 거절, 로그아웃 후 새 풀에서 쿠키 인증 거절입니다. 이는 프로세스 풀 재생성 검증이며 DB 서버 자체 재시작·장애 복구 검증을 대신하지 않습니다. 테스트는 자신이 생성한 행만 정리합니다.
+
+`.github/workflows/postgres-session.yml`은 main 푸시·PR·수동 실행 시 PostgreSQL 17 일회용 서비스와 Node 22에서 npm ci, 단위 테스트, 실DB 테스트를 실행합니다. 컨테이너 전용 계정만 사용하며 운영 DB 비밀값은 필요하지 않습니다. 워크플로 추가 자체를 실행 성공으로 간주하지 않고 GitHub Actions 결과를 확인해야 합니다. 로컬 환경에는 DB가 없어 단위 테스트와 설정 누락 시 실패만 확인했습니다.
+
+CI 구성 기준은 [GitHub PostgreSQL 서비스 컨테이너](https://docs.github.com/en/actions/tutorials/use-containerized-services/create-postgresql-service-containers)를 참고했습니다.
+
 ## 로그아웃 HTTP 처리기
 
 `src/server/auth/logout-handler.ts`의 `createLogoutHandler({ origin, sessions })`에 기존 참가자 세션 모듈을 전달하면 `(Request) => Promise<Response>` 처리기를 얻습니다. 공개 Next 라우트는 자동 생성하지 않습니다.

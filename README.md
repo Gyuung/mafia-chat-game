@@ -27,6 +27,8 @@ npm run lint
 npm run typecheck
 npm run build
 npm run verify
+npm run test:unit
+npm run test:postgres
 npm run docs:build
 npm run verify:all
 npm run commit
@@ -69,6 +71,8 @@ npm run docs:dev
 ```
 
 브라우저에서 [http://localhost:3001](http://localhost:3001)을 엽니다.
+
+`npm run test:postgres`는 새 로컬 `mafia_sessions_test` DB와 별도 `SESSION_TEST_DATABASE_URL` 설정이 필요합니다. 운영 DB 설정을 자동 사용하지 않습니다. [실DB 검증 절차](docs-site/docs/dialogue-adapter.md)를 참고하세요. GitHub Actions에서는 일회용 PostgreSQL 서비스로 실행합니다.
 
 ## Project Docs
 

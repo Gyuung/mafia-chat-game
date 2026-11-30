@@ -1,5 +1,17 @@
 # Agent Work Log
 
+## 2026-11-30
+
+### E2: 실제 PostgreSQL 통합 테스트와 CI
+
+- 수행 에이전트: Codex
+- 재개 문서·Git 상태 확인, Vercel React Best Practices의 서버 경계 원칙 적용.
+- 로컬 전용 새 DB를 요구하는 통합 테스트 추가. 실제 초기 마이그레이션·인덱스, 동일 해시 동시 삽입 한 건 승인, DB 수명 제약, 풀 재생성 후 조회, 만료 인증 거절, 로그아웃 후 새 풀 인증 거절을 검사.
+- 운영 SESSION_DATABASE_URL을 읽지 않고 SESSION_TEST_DATABASE_URL의 로컬 호스트·고정 테스트 DB 이름·sslmode=disable만 허용. 기존 테이블이 있으면 중단하며 임의 테이블/기존 데이터 삭제 없음.
+- GitHub Actions PostgreSQL 17 일회용 서비스·Node 22·npm ci·단위/실DB 테스트 작업 추가. 저장소 읽기 권한만 사용하고 운영 비밀값을 사용하지 않음.
+- 단위 테스트 129개 통과. DB 변수 누락 시 접속 전 실패 확인. 로컬 PostgreSQL 미설치로 실DB 테스트는 로컬 실행하지 않았으며 원격 CI 결과는 별도 확인 필요.
+- 검증: `npm run verify`·`npm run docs:build`·생성 문서 본문/사이드바·diff 공백 검사 통과. React 화면 미변경으로 React Doctor 미실행.
+
 ## 2026-11-28
 
 ### E2: 실제 pg 드라이버 연결 런타임

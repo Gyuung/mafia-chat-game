@@ -1,5 +1,13 @@
 # Internal Development Log (기술적 변경 이력)
 
+## 2026-11-30
+
+### PostgreSQL 실DB 통합 검증 자동화
+
+- npm test:unit/test:postgres와 전용 DB 통합 테스트 추가. 마이그레이션·동시 중복·제약·새 연결 조회·만료·로그아웃 검증.
+- PostgreSQL 17 서비스 컨테이너를 사용하는 GitHub Actions 추가. 로컬 전용 테스트 DB만 허용하며 운영 접속 설정과 분리.
+- 로컬 단위 129개 및 설정 누락 실패 확인. 실DB 실행은 원격 CI 결과 확인 필요. 게임 버전 유지.
+
 ## 2026-11-28
 
 ### pg 연결 풀과 세션 저장소 런타임
