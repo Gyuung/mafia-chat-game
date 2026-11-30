@@ -1,0 +1,41 @@
+name: PostgreSQL 세션 통합 검증
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  postgres-session:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: mafia_test
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: mafia_sessions_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U mafia_test -d mafia_sessions_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run test:unit
+      - run: npm run test:postgres
+        env:
+          # 일회용 서비스 컨테이너 전용이며 운영 비밀값을 사용하지 않습니다.
+          SESSION_TEST_DATABASE_URL: postgres://mafia_test:local_test_only@127.0.0.1:5432/mafia_sessions_test?sslmode=disable
