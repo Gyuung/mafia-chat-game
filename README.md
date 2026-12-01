@@ -84,6 +84,8 @@ npm run docs:dev
 - `docs-site/`: Docusaurus 문서 사이트
 - `shared/commit-script.ts`: 자동 커밋 스크립트
 
+세션 로그아웃 API `POST /api/session/logout`을 제공합니다. 서버에 `SESSION_ORIGIN`과 `SESSION_DATABASE_URL`을 설정하고 DB 마이그레이션을 적용해야 합니다. 미설정이면 503을 반환합니다. 세션 발급·입장 API와 게임 UI 연결은 아직 남아 있습니다.
+
 ## Deploy
 
 Vercel의 Next.js 자동 감지를 기본으로 사용합니다. Node 버전은 `package.json`의 `engines.node`에 맞춰 `22.x`로 관리합니다.

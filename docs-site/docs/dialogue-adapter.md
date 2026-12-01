@@ -81,6 +81,16 @@ SQL 기준은 [PostgreSQL 테이블 제약](https://www.postgresql.org/docs/curr
 
 CI 구성 기준은 [GitHub PostgreSQL 서비스 컨테이너](https://docs.github.com/en/actions/tutorials/use-containerized-services/create-postgresql-service-containers)를 참고했습니다.
 
+## 공개 로그아웃 API
+
+`POST /api/session/logout`은 Node.js 라우트이며 서버의 `SESSION_ORIGIN`·`SESSION_DATABASE_URL`을 읽습니다. 둘 중 하나라도 없거나 출처 설정이 잘못되면 일반 503·캐시 금지 응답입니다. 설정 변경 후에는 서버를 재시작·재배포해야 합니다. 빌드 중이나 모듈 로드만으로 DB 접속하지 않습니다.
+
+`SESSION_ORIGIN`은 https://app.example처럼 경로·후행 슬래시 없는 브라우저 출처입니다. 요청 URL과 Origin 헤더가 모두 일치해야 합니다. 거절된 출처 요청에서는 풀을 생성하지 않습니다. 공개 라우트는 평문 로컬 DB 연결 옵션을 켜지 않습니다.
+
+설정이 있으면 첫 유효 요청에서 pg 세션 런타임을 만들고 같은 서버 인스턴스에서 재사용합니다. 여러 서버는 동일한 DB를 사용해야 합니다. DB URL 오류·접속/삭제 실패는 일반 500이며 쿠키 삭제 성공으로 가장하지 않습니다. 요청마다 풀을 종료하지 않습니다.
+
+운영 전 초기 마이그레이션과 DB 권한·요청 제한을 설정해야 합니다. 발급/입장 API와 UI는 아직 없으며 솔로 게임 프로필이나 localStorage를 삭제하는 기능은 아닙니다. 공개 경로 추가 자체를 운영 DB 연결 완료로 간주하지 않습니다. 신규 구성 테스트 5개 포함 단위 테스트는 134개입니다.
+
 ## 로그아웃 HTTP 처리기
 
 `src/server/auth/logout-handler.ts`의 `createLogoutHandler({ origin, sessions })`에 기존 참가자 세션 모듈을 전달하면 `(Request) => Promise<Response>` 처리기를 얻습니다. 공개 Next 라우트는 자동 생성하지 않습니다.
