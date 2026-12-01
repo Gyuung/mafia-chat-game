@@ -1,6 +1,6 @@
 # Session Notes
 
-Last updated: 2026-11-30
+Last updated: 2026-12-01
 
 ## Current State
 
@@ -34,6 +34,8 @@ Last updated: 2026-11-30
 - 경력 통계의 승률·역할 분포는 저장된 최근 10개 기록 기준. 기존 데이터에서 이미 지워진 기록의 검거 수는 복원 불가.
 
 ## Known Constraints
+
+- 2026-12-01 공개 POST /api/session/logout 연결. SESSION_ORIGIN/SESSION_DATABASE_URL 없으면 503, 설정 후 고정 출처 검사와 지연 pg 풀·서버 세션 폐기 연결. 전체 134개 테스트. 운영 DB/마이그레이션·세션 발급/입장·UI 연결은 미완료.
 
 - 2026-11-30 실 PostgreSQL 통합 테스트와 CI 추가: 마이그레이션·동시 삽입·제약·풀 재생성·만료·로그아웃 검사. 새 로컬 mafia_sessions_test DB만 허용. 단위 129개 통과, 실DB 로컬 미실행. 원격 CI #1 (`0e42167`)에서 npm ci·단위 129개·실DB TAP 7개 통과 확인. 운영 DB 접속·실제 서비스 연결은 계속 미완료.
 
@@ -91,7 +93,7 @@ Last updated: 2026-11-30
 ## Next Session TODO
 
 1. Sound effects implemented with original synthesized WAV assets. Next: manually check audio playback on desktop/mobile browsers.
-2. v2 작업 A~D 코드·테스트 완료. E1 예산 예약, E2의 조정기·예산 공통 호출 경로, 선택형 OpenAI HTTP 어댑터 및 요청 접근 검증 처리기 완료. 참가자 세션 모듈·PostgreSQL 어댑터·드라이버의 PostgreSQL 17 CI 검증 완료. 다음은 구현된 pg 런타임을 운영 DB에 연결·검증하고 서버 입장 처리와 구현된 로그아웃 HTTP 처리기의 공개 라우트를 연결하고, E2의 권위 있는 서버 게임/영속 요청·예산 저장소를 요청 처리기에 연결하고 운영 설정·실제 검증·공개 라우트·UI 연결, F(혼합 방). B·C 기본 흐름은 Chrome 두 판으로 확인했으며 추가 경계·재시작 점검은 남음. 공급자·인프라는 미선정. 검증 명령은 Node 22에서 `node --import tsx --test tests/*.test.ts` (129개).
+2. v2 작업 A~D 코드·테스트 완료. E1 예산 예약, E2의 조정기·예산 공통 호출 경로, 선택형 OpenAI HTTP 어댑터 및 요청 접근 검증 처리기 완료. 참가자 세션 모듈·PostgreSQL 어댑터·드라이버의 PostgreSQL 17 CI 검증 완료. 다음은 구현된 pg 런타임을 운영 DB에 연결·검증하고 서버 입장/세션 발급과 구현된 공개 로그아웃 API의 UI를 연결하고, E2의 권위 있는 서버 게임/영속 요청·예산 저장소를 요청 처리기에 연결하고 운영 설정·실제 검증·공개 라우트·UI 연결, F(혼합 방). B·C 기본 흐름은 Chrome 두 판으로 확인했으며 추가 경계·재시작 점검은 남음. 공급자·인프라는 미선정. 검증 명령은 Node 22에서 `node --import tsx --test tests/*.test.ts` (134개).
 3. Visual Polish: 역할 카드 공개 애니메이션과 결과 화면 마지막 투표 집계 시각화 완료. 동작 줄이기 설정을 게임 전체 연출·자동 스크롤에 적용. 네이티브 Chrome 데스크톱·반응형 화면 검증 완료. 실제 모바일 기기·청음은 후속 점검.
 4. Expand Role Variety: Consider adding "Serial Killer" or "Cult Leader" for more complex sessions.
 

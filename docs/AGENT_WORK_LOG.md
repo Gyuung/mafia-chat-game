@@ -1,5 +1,16 @@
 # Agent Work Log
 
+## 2026-12-01
+
+### E2: 공개 세션 로그아웃 API 연결
+
+- 수행 에이전트: Codex
+- 재개 문서·Git 상태 확인, Vercel React Best Practices의 서버 요청 경계·지연 초기화 원칙 적용.
+- Node.js Next 라우트 `POST /api/session/logout` 추가. SESSION_ORIGIN/SESSION_DATABASE_URL 명시 설정 후 기존 출처 검증·세션 폐기·쿠키 삭제 처리기로 연결.
+- 설정 누락/잘못된 출처 설정은 캐시 금지 503. 정상 출처 요청에서만 pg 런타임 생성, 동시 요청에도 단일 풀·세션 재사용. DB 설정/연결 오류는 일반 500이며 평문 DB 허용 옵션은 공개 경로에 전달하지 않음.
+- 설정·출처·메서드·동시 재사용·서버 폐기·오류 비노출 테스트 5개 추가, 전체 134개 통과. UI·세션 발급/입장·운영 DB 마이그레이션은 미연결. 게임 버전 유지.
+- 검증: Node 22 테스트 134개·`npm run verify`·`npm run docs:build`·생성 문서/사이드바·diff 공백 검사 통과. 임시 프로덕션 서버의 실제 POST 503/no-store·GET 405 확인 후 서버 종료. React 컴포넌트 미변경으로 React Doctor 미실행. 운영 DB 쿠키 왕복은 미검증.
+
 ## 2026-11-30
 
 ### E2: 실제 PostgreSQL 통합 테스트와 CI
